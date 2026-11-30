@@ -1,6 +1,7 @@
 package com.javimetallab.morselightcrypt.receive
 
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.log10
 import kotlin.math.roundToInt
@@ -14,6 +15,14 @@ import kotlin.math.roundToInt
  * The filter whose peaks have been loudest lately is followed, as long as they
  * stand out from the rest of the spectrum; only its level is handed on, so
  * noise at other pitches (voices, a fan) mostly stays out.
+ *
+ * A beep holds one note. A voice glides from note to note and a click has
+ * none, so a peak counts only once it has stayed on the same pitch (within one
+ * filter) for [MIN_STEADY] readings: only such peaks can be followed, and a
+ * reading sounds only if its peak is part of such a run. To keep every beep
+ * its full length, readings come out [MIN_STEADY] - 1 readings late, once it
+ * is known whether the run they start lasts, and are judged at the pitch
+ * followed by then: the first readings of a new tone count as part of it.
  *
  * Levels come out on the 0..255 scale the light meter uses, at
  * [LEVEL_PER_DB] per decibel, so the same [LightTracker] and decoder work on
@@ -50,9 +59,22 @@ class ToneMeter(private val sampleRate: Int) {
     private var filled = 0
     private var sinceReading = 0
 
-    /** Recent peak of each filter in dB, slowly forgotten. */
+    /** Recent peak of each filter in dB, slowly forgotten: how loud the noise gets. */
     private val held = DoubleArray(frequencies.size) { FLOOR_DB }
+    /** The same, from steady notes only: what may be followed. */
+    private val heldSteady = DoubleArray(frequencies.size) { FLOOR_DB }
     private var followed = -1
+
+    /** A peak staying on one pitch: where it began and how many readings it lasted so far. */
+    private class Run(val origin: Int) {
+        var length = 1
+    }
+    /** Runs alive at each filter after the last reading. */
+    private var runs = arrayOfNulls<Run>(frequencies.size)
+
+    /** A reading waiting to learn whether its peak lasts: every filter's level and the runs then. */
+    private class Pending(val db: DoubleArray, val floor: Double, val runs: Array<Run?>)
+    private val delay = ArrayDeque<Pending>()
 
     /**
      * Feeds samples in -1..1; returns one reading per [hopSize] samples that
@@ -69,7 +91,8 @@ class ToneMeter(private val sampleRate: Int) {
                 // Oldest sample first: it sits where the next one will be written.
                 System.arraycopy(ring, head, window, 0, windowSize - head)
                 System.arraycopy(ring, 0, window, windowSize - head, head)
-                out += measure()
+                delay.addLast(measure())
+                if (delay.size >= MIN_STEADY) out += judge(delay.removeFirst())
             }
         }
         return out
@@ -80,26 +103,44 @@ class ToneMeter(private val sampleRate: Int) {
         filled = 0
         sinceReading = 0
         held.fill(FLOOR_DB)
+        heldSteady.fill(FLOOR_DB)
         followed = -1
+        runs = arrayOfNulls(frequencies.size)
+        delay.clear()
     }
 
-    private fun measure(): Reading {
+    private fun measure(): Pending {
         val db = DoubleArray(frequencies.size) { powerDb(it) }
+        val floor = median(db)
+        trackRuns(db, floor)
+        follow(db)
+        return Pending(db, floor, runs)
+    }
+
+    /** Updates the peaks heard lately and which pitch is followed. */
+    private fun follow(db: DoubleArray) {
         for (i in db.indices) {
             held[i] = if (db[i] > held[i]) db[i] else held[i] - HOLD_DECAY_DB
+            val steady = (runs[i]?.length ?: 0) >= MIN_STEADY
+            heldSteady[i] = if (steady && db[i] > heldSteady[i]) db[i] else heldSteady[i] - HOLD_DECAY_DB
         }
         // Plain noise is flat: a tone is a peak that stands well above the rest.
         val heldFloor = median(held)
-        if (followed >= 0 && held[followed] - heldFloor < STAND_OUT_DB) followed = -1
-        val loudest = held.indices.maxBy { held[it] }
+        if (followed >= 0 && heldSteady[followed] - heldFloor < STAND_OUT_DB) followed = -1
+        val loudest = heldSteady.indices.maxBy { heldSteady[it] }
         // Switch pitch only for a clearly louder one, so two near-equal filters
         // do not take turns and chop the tone.
-        if (held[loudest] - heldFloor >= STAND_OUT_DB &&
-            (followed < 0 || held[loudest] > held[followed] + SWITCH_MARGIN_DB)
+        if (heldSteady[loudest] - heldFloor >= STAND_OUT_DB &&
+            (followed < 0 || heldSteady[loudest] > heldSteady[followed] + SWITCH_MARGIN_DB)
         ) {
             followed = loudest
         }
+    }
+
+    /** How loud a reading was at the pitch followed now, or silence. */
+    private fun judge(p: Pending): Reading {
         if (followed < 0) return Reading(0f, null)
+        val db = p.db
         // The tone may sit between two filters: take the best of the neighbours.
         val level = (followed - 1..followed + 1)
             .filter { it in db.indices }
@@ -109,10 +150,42 @@ class ToneMeter(private val sampleRate: Int) {
         // the tone is clearly above the noise right now, it is silence.
         // A beep is one narrow peak; a click, a knock or a hiss is wide. Well
         // outside the window's main lobe a beep is far quieter than at its pitch.
+        // A second tone on one side (a fan's harmonic, say) is not noise: one quiet side is enough.
         val sides = listOf(followed - SIDE_STEPS, followed + SIDE_STEPS).filter { it in db.indices }
-        val narrow = sides.all { level - db[it] >= NARROW_DB }
-        val sounding = narrow && level - median(db) >= GATE_DB
+        val narrow = sides.any { level - db[it] >= NARROW_DB }
+        // The peak must be a steady one, near the followed pitch.
+        val steady = (followed - 1..followed + 1)
+            .filter { it in db.indices }
+            .any { (p.runs[it]?.length ?: 0) >= MIN_STEADY }
+        val sounding = narrow && steady && level - p.floor >= GATE_DB
         return Reading(if (sounding) toLevel(level) else 0f, frequencies[followed])
+    }
+
+    /**
+     * Follows every spectral peak that stands [GATE_DB] above the floor from
+     * reading to reading. A peak that moves to a neighbouring filter carries
+     * its run along, but only while it stays within one filter of where it
+     * began: a voice gliding through the pitch starts over again and again.
+     */
+    private fun trackRuns(db: DoubleArray, floor: Double) {
+        val next = arrayOfNulls<Run>(db.size)
+        val taken = HashSet<Run>()
+        for (i in db.indices) {
+            val peak = db[i] - floor >= GATE_DB &&
+                (i == 0 || db[i] >= db[i - 1]) && (i == db.lastIndex || db[i] >= db[i + 1])
+            if (!peak) continue
+            val before = (i - 1..i + 1)
+                .filter { it in db.indices }
+                .mapNotNull { runs[it] }
+                .filter { it !in taken && abs(i - it.origin) <= 1 }
+                .maxByOrNull { it.length }
+            next[i] = if (before != null) {
+                taken += before
+                before.length++
+                before
+            } else Run(i)
+        }
+        runs = next
     }
 
     private fun median(values: DoubleArray): Double = values.sortedArray()[values.size / 2]
@@ -152,6 +225,11 @@ class ToneMeter(private val sampleRate: Int) {
         const val SIDE_STEPS = 7
         /** ...must be this much quieter for the sound to count as a beep. */
         const val NARROW_DB = 15.0
+        /**
+         * Readings (10 ms apart) a peak must hold its pitch to be a tone: a
+         * click is over sooner, and even a dot at 20 wpm lasts six.
+         */
+        const val MIN_STEADY = 4
 
         /** The level a contrast of [db] decibels makes, for the tracker's threshold. */
         fun levelOf(db: Double): Float = (db * LEVEL_PER_DB).roundToInt().toFloat()

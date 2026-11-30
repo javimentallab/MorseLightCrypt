@@ -42,12 +42,16 @@ import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.javimetallab.morselightcrypt.receive.ReceiveViewModel
 import com.javimetallab.morselightcrypt.send.SendViewModel
 import com.javimetallab.morselightcrypt.ui.MorseLightCryptTheme
 import com.javimetallab.morselightcrypt.ui.ReceiveScreen
 import com.javimetallab.morselightcrypt.ui.SendScreen
+import com.javimetallab.morselightcrypt.video.VideoExport
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
 
@@ -64,6 +68,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // A fresh start: the video shared last time has been handed over by now.
+        if (savedInstanceState == null) {
+            lifecycleScope.launch(Dispatchers.IO) { VideoExport.clear(applicationContext) }
+        }
         cameraGranted = ContextCompat.checkSelfPermission(
             this, Manifest.permission.CAMERA
         ) == PackageManager.PERMISSION_GRANTED

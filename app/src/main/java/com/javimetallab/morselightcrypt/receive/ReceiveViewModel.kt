@@ -136,7 +136,7 @@ class ReceiveViewModel : ViewModel() {
     fun onTone(reading: ToneMeter.Reading, timestampNs: Long) {
         if (!listening || !soundMode) return
         val next = synchronized(lock) {
-            soundEngine.onFrame(reading.level, timestampNs, learnedUnitMs ?: hintUnitMs)
+            soundEngine.onFrame(reading.level, timestampNs, learnedUnitMs ?: hintUnitMs, toneHz = reading.toneHz)
         }
         if (next.decoded.measured) learnedUnitMs = next.decoded.unitMs
         _state.value = next.copy(toneHz = reading.toneHz)
@@ -154,7 +154,10 @@ class ReceiveViewModel : ViewModel() {
             }
         }
         val next = synchronized(lock) {
-            lightEngine.onFrame(reading.level, timestampNs, learnedUnitMs ?: hintUnitMs, reading.steady, reading.shaky)
+            lightEngine.onFrame(
+                reading.level, timestampNs, learnedUnitMs ?: hintUnitMs, reading.steady, reading.shaky,
+                regrouped = reading.regrouped, history = reading.history
+            )
         }
         if (next.decoded.measured) learnedUnitMs = next.decoded.unitMs
         if (BuildConfig.DEBUG) {

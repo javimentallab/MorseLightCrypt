@@ -42,7 +42,7 @@ object SecretCodec {
     const val DEFAULT_ITERATIONS = 600_000
 
     /** Base 32 digits. Letters first; Morse has no lowercase, so no ambiguity. */
-    private const val BASE32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"
+    internal const val BASE32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"
 
     /** 6-bit plaintext alphabet. Index 0 is padding and never a character. */
     private const val PACKED = "\u0000 ABCDEFGHIJKLMNÑOPQRSTUVWXYZ0123456789.,?'!/()&:;=+-_\"$@"

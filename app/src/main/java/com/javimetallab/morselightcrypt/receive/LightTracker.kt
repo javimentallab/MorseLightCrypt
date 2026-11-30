@@ -10,6 +10,13 @@ package com.javimetallab.morselightcrypt.receive
  */
 class LightTracker(
     private val minContrast: Float = 20f,
+    /**
+     * Lit must also be this share brighter than [high] is above dark: a clear
+     * change, as a lamp makes. LED flicker or a screen dimming dips a bright
+     * scene by a fraction, which [minContrast] alone would let through in a
+     * bright room. Zero for sound, whose levels are decibels.
+     */
+    private val minShare: Float = 0f,
     private val drift: Float = 0.01f,
     /**
      * When set, "on" is judged from the top instead of between the edges: on
@@ -28,7 +35,9 @@ class LightTracker(
         private set
 
     /** True when the brightest and darkest levels differ enough to be a light. */
-    val hasSignal: Boolean get() = !low.isNaN() && high - low >= minContrast
+    val hasSignal: Boolean get() = !low.isNaN() && high - low >= neededContrast
+
+    private val neededContrast: Float get() = maxOf(minContrast, minShare * high)
 
     /** Level that turns the light on, for drawing. */
     val onThreshold: Float
@@ -46,7 +55,7 @@ class LightTracker(
 
         val contrast = high - low
         val on = when {
-            contrast < minContrast -> false
+            contrast < neededContrast -> false
             !onDrop.isNaN() -> level > maxOf(low + minContrast, high - if (isOn) offDrop else onDrop)
             isOn -> level > low + 0.4f * contrast
             else -> level > low + 0.6f * contrast

@@ -3,6 +3,7 @@ package com.javimetallab.morselightcrypt.send
 import android.app.Application
 import android.util.Log
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -14,6 +15,9 @@ import com.javimetallab.morselightcrypt.crypto.SecretCodec
 import com.javimetallab.morselightcrypt.morse.MorseCode
 import com.javimetallab.morselightcrypt.morse.MorseTiming
 import com.javimetallab.morselightcrypt.morse.Pulse
+import com.javimetallab.morselightcrypt.video.VideoExport
+import com.javimetallab.morselightcrypt.video.VideoTimeline
+import java.io.File
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -129,5 +133,114 @@ class SendViewModel(app: Application) : AndroidViewModel(app) {
 
     fun stop() {
         job?.cancel()
+    }
+
+    // --- Video export ---------------------------------------------------------
+
+    private var exportJob: Job? = null
+
+    var exporting by mutableStateOf(false)
+        private set
+    /** Deriving the key before a video, which takes about a second. */
+    var exportEncrypting by mutableStateOf(false)
+        private set
+    /** 0..1 while the video is being made. */
+    var exportProgress by mutableFloatStateOf(0f)
+        private set
+    /** A finished video waiting for the share sheet; see [videoShared]. */
+    var videoToShare by mutableStateOf<File?>(null)
+        private set
+
+    /**
+     * Makes a video of the message at [wpm], the torch's own speed, so that the
+     * app's receiver can read it from another screen. With [encrypted], what
+     * the video carries is the ciphertext, made with [password] like the
+     * Encrypt tab does.
+     */
+    fun exportVideo(wpm: Int, encrypted: Boolean, light: Boolean, sound: Boolean, copies: Int) {
+        val app = getApplication<Application>()
+        if (!light && !sound) {
+            error = app.getString(R.string.choose_light_or_sound)
+            return
+        }
+        if (encrypted && password.isEmpty()) {
+            error = app.getString(R.string.password_missing)
+            return
+        }
+        if (MorseTiming.schedule(text).isEmpty()) {
+            error = app.getString(R.string.nothing_to_send)
+            return
+        }
+        error = null
+        exportJob?.cancel()
+        videoToShare = null
+        exportJob = viewModelScope.launch {
+            exporting = true
+            exportProgress = 0f
+            val unitMs = MorseTiming.unitMs(wpm)
+            try {
+                val message = if (encrypted) {
+                    exportEncrypting = true
+                    val (plain, key) = text to password
+                    withContext(Dispatchers.Default) { SecretCodec.encrypt(plain, key) }
+                        .also { cipherText = it; exportEncrypting = false }
+                } else {
+                    text
+                }
+                val outgoing = MorseCode.normalize(message)
+                val pulses = MorseTiming.schedule(outgoing)
+                if (VideoTimeline.durationMs(pulses, unitMs, copies) > VideoTimeline.MAX_DURATION_MS) {
+                    error = app.resources.getQuantityString(
+                        R.plurals.video_too_long, VideoTimeline.MAX_MINUTES, VideoTimeline.MAX_MINUTES
+                    )
+                    return@launch
+                }
+                val create: suspend () -> File = {
+                    VideoExport.create(
+                        context = app,
+                        message = outgoing,
+                        unitMs = unitMs,
+                        copies = copies,
+                        light = light,
+                        sound = sound,
+                        caption = app.getString(R.string.app_name)
+                    ) { progress ->
+                        // Per frame is far more often than a progress bar can show.
+                        if (progress - exportProgress >= 0.01f || progress >= 1f) exportProgress = progress
+                    }
+                }
+                // The hardware encoder sometimes refuses to start when the phone is
+                // busy; a second go usually works, so one silent retry first.
+                videoToShare = try {
+                    create()
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    if (BuildConfig.DEBUG) Log.w("MorseLight", "video export failed, retrying", e)
+                    exportProgress = 0f
+                    create()
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                if (BuildConfig.DEBUG) Log.w("MorseLight", "video export failed", e)
+                // The raw exception is technical and in English; the user only
+                // needs to know it failed and can try again.
+                error = app.getString(R.string.video_error)
+            } finally {
+                exportEncrypting = false
+                exporting = false
+            }
+        }
+    }
+
+    fun cancelExport() {
+        exportJob?.cancel()
+        videoToShare = null
+    }
+
+    /** The share sheet is open: nothing more to hand over. */
+    fun videoShared() {
+        videoToShare = null
     }
 }

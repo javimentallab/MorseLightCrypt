@@ -39,12 +39,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -228,13 +230,13 @@ fun ReceiveScreen(
                     error != null -> error
                     sound && !model.listening -> stringResource(R.string.paused_sound)
                     sound && !state.hasSignal -> stringResource(R.string.listen_for_tone)
-                    sound && state.decoded.wpm == null -> stringResource(R.string.tone_found)
                     !model.listening -> stringResource(R.string.paused)
                     !sound && model.calibrating -> stringResource(R.string.calibrating)
                     state.moving -> stringResource(R.string.moving)
-                    !state.hasSignal -> stringResource(R.string.aim_at_light)
-                    state.decoded.wpm != null -> stringResource(R.string.receiving, state.decoded.wpm ?: 0)
-                    else -> stringResource(R.string.light_found)
+                    !sound && !state.hasSignal -> stringResource(R.string.aim_at_light)
+                    // Only once the rhythm is Morse is anything written.
+                    state.locked && state.decoded.wpm != null -> stringResource(R.string.receiving, state.decoded.wpm ?: 0)
+                    else -> stringResource(R.string.searching_signal)
                 },
                 color = if (error != null) MaterialTheme.colorScheme.error
                 else MaterialTheme.colorScheme.onSurface,
@@ -263,30 +265,41 @@ fun ReceiveScreen(
         val allText = listOf(model.received.trimEnd(), live).filter { it.isNotEmpty() }.joinToString("\n")
         val receivedStyle = if (encrypted) MorseStyle else MaterialTheme.typography.titleLarge
 
-        if (model.listening) {
-            Card(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    val morse = (state.decoded.morse + " " + state.decoded.pending).trim()
-                    if (morse.isNotEmpty()) {
-                        Text(morse.takeLast(120), style = MorseStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    Text(
-                        allText.ifEmpty { stringResource(R.string.received_empty) },
-                        style = if (allText.isEmpty()) MaterialTheme.typography.bodyMedium else receivedStyle
-                    )
-                }
+        // The text box, with a button that erases everything received at its top left:
+        // above the text, so it stays in reach however long the text grows.
+        Column(Modifier.fillMaxWidth()) {
+            IconButton(
+                onClick = model::clear,
+                enabled = allText.isNotEmpty() || model.decryption != null || model.decryptFailed
+            ) {
+                Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.clear_received))
             }
-        } else {
-            // Paused: the text can be fixed by hand, stray letters deleted.
-            OutlinedTextField(
-                value = model.received,
-                onValueChange = { model.received = it },
-                label = { Text(stringResource(R.string.received_label)) },
-                placeholder = { Text(stringResource(R.string.received_empty)) },
-                textStyle = receivedStyle,
-                minLines = 3,
-                modifier = Modifier.fillMaxWidth()
-            )
+
+            if (model.listening) {
+                Card(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        val morse = (state.decoded.morse + " " + state.decoded.pending).trim()
+                        if (morse.isNotEmpty()) {
+                            Text(morse.takeLast(120), style = MorseStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        Text(
+                            allText.ifEmpty { stringResource(R.string.received_empty) },
+                            style = if (allText.isEmpty()) MaterialTheme.typography.bodyMedium else receivedStyle
+                        )
+                    }
+                }
+            } else {
+                // Paused: the text can be fixed by hand, stray letters deleted.
+                OutlinedTextField(
+                    value = model.received,
+                    onValueChange = { model.received = it },
+                    label = { Text(stringResource(R.string.received_label)) },
+                    placeholder = { Text(stringResource(R.string.received_empty)) },
+                    textStyle = receivedStyle,
+                    minLines = 3,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
         }
 
         if (encrypted) {
@@ -316,7 +329,6 @@ fun ReceiveScreen(
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = model::clear) { Text(stringResource(R.string.clear)) }
             OutlinedButton(
                 onClick = {
                     val opened = model.decryption?.lines?.mapNotNull { it.text }?.joinToString("\n")

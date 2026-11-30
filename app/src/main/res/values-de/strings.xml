@@ -35,7 +35,6 @@
     <string name="banner_moving">Handy ruhig halten!</string>
     <string name="banner_shaky">Unruhige Hand: fester halten</string>
     <string name="aim_at_light">Richte das Quadrat auf das blinkende Licht</string>
-    <string name="light_found">Licht gefunden, warte auf Impulse</string>
     <string name="receiving">Empfange, etwa %1$d WpM</string>
     <string name="received_empty">Hier erscheint der empfangene Text.</string>
     <string name="decrypt">Entschlüsseln</string>
@@ -43,8 +42,9 @@
     <string name="decrypt_failed">Entschlüsseln fehlgeschlagen. Entweder stimmt das Passwort nicht oder ein Buchstabe wurde falsch gelesen: löschen und neu empfangen.</string>
     <string name="line_not_opened">Zeile %1$d ließ sich nicht entschlüsseln: %2$s</string>
     <string name="majority_label">Per Mehrheit rekonstruiert, unter der Annahme, dass die Zeilen Wiederholungen derselben Nachricht sind:</string>
-    <string name="clear">Löschen</string>
     <string name="copy">Kopieren</string>
+    <string name="clear_received">Empfangenen Text löschen</string>
+    <string name="searching_signal">Suche nach Morsesignal…</string>
     <string name="recalibrate">Neu kalibrieren</string>
     <string name="receive_tips">Richte das Quadrat auf das Licht und zoome mit zwei Fingern, wenn es weit weg ist. Leg das Handy ab: Solange es sich bewegt, wird nichts gelesen.</string>
     <string name="send_error">Senden fehlgeschlagen: %1$s</string>
@@ -58,9 +58,31 @@
     <string name="mic_open_failed">Mikrofon konnte nicht geöffnet werden: %1$s</string>
     <string name="paused_sound">Pausiert: Handy nah an die Tonquelle halten, dann Empfang starten</string>
     <string name="listen_for_tone">Horche auf einen Morseton…</string>
-    <string name="tone_found">Ton gefunden, warte auf Pieptöne</string>
     <string name="tone_hz">%1$d Hz</string>
     <string name="receive_tips_sound">Halte das Handy nah an den Lautsprecher und sorge für Ruhe. Es folgt dem lautesten gleichmäßigen Ton zwischen 300 und 1500 Hz.</string>
+
+    <!-- Exporting the message as a video -->
+    <string name="export_video">Als Video exportieren</string>
+    <string name="video_contents">Im Video</string>
+    <string name="video_plain">Unverschlüsselt</string>
+    <string name="video_encrypted">Mit dem Master-Passwort verschlüsselt</string>
+    <string name="create_video">Video erstellen</string>
+    <string name="creating_video">Video wird erstellt… %1$d %%</string>
+    <string name="video_error">Video konnte nicht erstellt werden. Bitte erneut versuchen.</string>
+    <string name="share_video">Video teilen</string>
+    <string name="video_hint">Zum Lesen im Vollbild abspielen und mit MorseLightCrypt auf einem anderen Handy empfangen: Tab „Empfangen“ oder „Dechiffrieren“, wenn es verschlüsselt ist.</string>
+    <plurals name="video_copies">
+        <item quantity="one">Nachricht einmal</item>
+        <item quantity="other">Nachricht %d-mal</item>
+    </plurals>
+    <plurals name="video_duration">
+        <item quantity="one">Länge: %d Sekunde</item>
+        <item quantity="other">Länge: etwa %d Sekunden</item>
+    </plurals>
+    <plurals name="video_too_long">
+        <item quantity="one">Über %d Minute: Kürze die Nachricht, wähle weniger Wiederholungen oder erhöhe das Tempo.</item>
+        <item quantity="other">Über %d Minuten: Kürze die Nachricht, wähle weniger Wiederholungen oder erhöhe das Tempo.</item>
+    </plurals>
 
     <string name="privacy_policy">Datenschutzerklärung</string>
     <string name="privacy_text">1. Verantwortlicher\n\nDie Anwendung MorseLightCrypt (die „App“) wird auf Google Play von Javier Comyn Pérez, mit Anschrift calle Olivos, número 36, 28670 Villaviciosa de Odón, Madrid, España (der „Anbieter“), unter dem Entwicklernamen javimentallab veröffentlicht. Der Anbieter ist der Verantwortliche für die in dieser Datenschutzerklärung genannten personenbezogenen Daten, und der Nutzer kann den Anbieter unter jotacomyn@gmail.com kontaktieren.\n\n2. Keine Verarbeitung personenbezogener Daten in der App\n\nDie App erhebt und verarbeitet keine personenbezogenen Daten des Nutzers. Die App verfügt weder über Nutzerkonten noch über Werbung, Analysewerkzeuge oder Systeme zur Absturzberichterstattung, und sie fordert die Berechtigung für den Internetzugriff nicht an, sodass sie keine Daten an Dritte übermitteln kann. Die einzigen vom Anbieter verarbeiteten personenbezogenen Daten sind diejenigen, die sich auf den Kauf der App beziehen und in Abschnitt 6 beschrieben sind.\n\n3. Berechtigungen\n\nKamera: wird ausschließlich verwendet, solange der Tab Empfangen oder Dechiffrieren im Lichtmodus geöffnet ist, einschließlich des Zeitraums vor Beginn des Empfangs, damit der Nutzer das Gerät ausrichten kann. Die Bilder werden bei der Aufnahme auf dem Gerät selbst ausgewertet, weder gespeichert noch übermittelt, und keine Person hat Zugriff darauf.\n\nMikrofon: wird ausschließlich verwendet, während Morsenachrichten per Ton empfangen werden, und ist nur aktiv, solange die App zuhört. Der Ton wird auf dem Gerät selbst ausgewertet und weder aufgezeichnet noch gespeichert oder übermittelt.\n\nTaschenlampe und Lautsprecher: werden ausschließlich zum Senden der vom Nutzer verfassten Nachricht verwendet.\n\n4. Auf dem Gerät gespeicherte Daten\n\nDie App speichert ausschließlich die Einstellungen des Nutzers: die Übertragungsgeschwindigkeit sowie die Angabe, ob Nachrichten per Licht oder per Ton gesendet und empfangen werden. Nachrichten und Passwörter werden nur im Arbeitsspeicher des Geräts vorgehalten und beim Schließen der App gelöscht. Die Sicherung der App ist deaktiviert und wird nicht aktiviert.\n\n5. Zwischenablage\n\nVerwendet der Nutzer die Funktion Kopieren, wird der Text in die Android-Zwischenablage übertragen, auf die andere vom Nutzer autorisierte Anwendungen zugreifen können.\n\n6. Kaufdaten\n\nDie App wird über Google Play erworben, das die Zahlung nach seinen eigenen Bedingungen und seiner eigenen Datenschutzerklärung abwickelt. Der Anbieter erhält die Zahlungsdaten des Nutzers nicht. Zu jeder Bestellung stellt Google dem Anbieter begrenzte Daten zur Verfügung, etwa die Bestellnummer, das Datum, den Betrag und das Land des Käufers.\n\nGemäß Artikel 13 der Verordnung (EU) 2016/679 des Europäischen Parlaments und des Rates vom 27. April 2016 (Datenschutz-Grundverordnung) werden folgende Informationen bereitgestellt:\n\nZweck: Abwicklung von Bestellungen und Erstattungen sowie Erfüllung der buchhalterischen und steuerlichen Pflichten des Anbieters.\n\nRechtsgrundlage: die Erfüllung des Kaufvertrags (Artikel 6 Absatz 1 Buchstabe b der Datenschutz-Grundverordnung) und die Erfüllung der rechtlichen Verpflichtungen des Anbieters (Artikel 6 Absatz 1 Buchstabe c).\n\nSpeicherdauer: die steuerrechtlich vorgeschriebene Frist; in der Regel vier Jahre (Artikel 66 des spanischen Allgemeinen Abgabengesetzes). Nach Ablauf dieser Frist werden die Daten gelöscht.\n\nEmpfänger: Die Daten werden nicht an Dritte weitergegeben, sofern dies nicht gesetzlich vorgeschrieben ist.\n\n7. Rechte des Nutzers\n\nDer Nutzer kann die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch und Datenübertragbarkeit gemäß den Artikeln 15 bis 22 der Datenschutz-Grundverordnung ausüben, indem er sich unter jotacomyn@gmail.com an den Anbieter wendet. Der Nutzer kann außerdem eine Beschwerde bei der spanischen Datenschutzbehörde (www.aepd.es) einreichen.\n\n8. Kontakt\n\nAnfragen zu dieser Datenschutzerklärung können unter jotacomyn@gmail.com an den Anbieter gerichtet oder durch Eröffnen eines Issues unter https://github.com/javimentallab/MorseLightCrypt/issues gestellt werden.</string>
