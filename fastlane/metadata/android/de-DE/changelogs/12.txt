@@ -1,0 +1,4 @@
+Als Video exportieren: macht aus deiner Nachricht ein MP4 (Licht, Pieptöne oder beides, auf Wunsch verschlüsselt) zum Teilen. Im Vollbild abspielen und mit MorseLightCrypt auf einem anderen Handy empfangen.
+Empfangen ignoriert Geräusche, Musik, Stimmen und LEDs: Bis ein Morse-Rhythmus erkannt ist, steht dort „Suche nach Morsesignal…“.
+Zum Löschen des Empfangenen tippe auf den Papierkorb oben links im Feld.
+Klappt das Video nicht, versucht es die App erneut und sagt sonst klar Bescheid.

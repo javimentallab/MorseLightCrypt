@@ -1,0 +1,4 @@
+Esportatu bideoa: mezuaren MP4 bat sortzen du (argia, bip-soinuak edo biak, zifratuta edo ez) partekatzeko. Jarri pantaila osoan eta jaso MorseLightCrypt-ekin beste mugikor batean.
+Jaso fitxak ez ditu kontuan hartzen zarata, musika, ahotsak eta LED argiak: «Morse seinalea bilatzen…» erakusten du Morse erritmo bat ezagutu arte.
+Jasotakoa ezabatzeko, sakatu koadroaren goi-ezkerreko zakarrontzia.
+Bideoak huts egiten badu, berriro saiatzen da eta, ezin badu, argi abisatzen du.
