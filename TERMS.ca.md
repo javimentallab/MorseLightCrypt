@@ -1,12 +1,12 @@
 # Condicions generals d'ús — MorseLightCrypt (versió distribuïda a Google Play)
 
-*Última actualització: 8 de novembre de 2026*
+*Última actualització: 1 de desembre de 2026*
 
 *[English](TERMS.md) · [Español](TERMS.es.md) · [Deutsch](TERMS.de.md) · [Français](TERMS.fr.md) · [Italiano](TERMS.it.md) · [Nederlands](TERMS.nl.md) · [Polski](TERMS.pl.md) · [Português](TERMS.pt.md) · [Русский](TERMS.ru.md) · [Українська](TERMS.uk.md) · [简体中文](TERMS.zh-CN.md) · [日本語](TERMS.ja.md) · [한국어](TERMS.ko.md) · [ไทย](TERMS.th.md) · [हिन्दी](TERMS.hi.md) · [Català](TERMS.ca.md) · [Galego](TERMS.gl.md) · [Euskara](TERMS.eu.md)*
 
 **1. Identificació del Prestador.** L'aplicació MorseLightCrypt (l'«Aplicació») és oferta a Google Play per Javier Comyn Pérez, amb domicili a calle Olivos, número 36, 28670 Villaviciosa de Odón, Madrid, España (el «Prestador»). Qualsevol comunicació relativa a aquestes condicions es podrà adreçar al Prestador a jotacomyn@gmail.com o a través de https://github.com/javimentallab/MorseLightCrypt/issues.
 
-**2. Objecte i llicència.** Les presents condicions regulen l'ús de l'Aplicació distribuïda a través de Google Play. La seva adquisició atorga a l'Usuari una llicència d'ús, mitjançant pagament únic, als seus dispositius i en els termes que permeti Google Play. El codi font de l'Aplicació es distribueix per separat sota llicència PolyForm Noncommercial 1.0.0; aquestes condicions s'apliquen únicament a la versió distribuïda a Google Play.
+**2. Objecte i llicència.** Les presents condicions regulen l'ús de l'Aplicació distribuïda a través de Google Play. La seva adquisició atorga a l'Usuari una llicència d'ús, mitjançant pagament únic, als seus dispositius i en els termes que permeti Google Play. El codi font de l'Aplicació es distribueix per separat sota llicència PolyForm Noncommercial 1.0.0. L'adquisició de l'Aplicació no atorga drets sobre el seu codi font. Aquestes condicions s'apliquen únicament a la versió distribuïda a Google Play.
 
 **3. Limitacions tècniques.** L'Usuari reconeix que els missatges en codi Morse transmesos mitjançant llum o so són perceptibles per tercers i que la seva recepció depèn de factors com ara la distància, la il·luminació i el soroll ambiental, de manera que es poden perdre o interpretar de manera errònia. Els missatges no xifrats poden ser llegits per qualsevol persona que els vegi o els senti. En els missatges xifrats, la contrasenya mestra no es pot recuperar en cas d'oblit. L'Aplicació no s'ha d'utilitzar en situacions d'emergència. L'ús de la llanterna i de l'altaveu pot causar molèsties o riscos a tercers, per la qual cosa l'Usuari els haurà d'emprar amb la diligència deguda.
 

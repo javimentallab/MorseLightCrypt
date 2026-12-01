@@ -1,12 +1,12 @@
 # Termos gerais de utilização — MorseLightCrypt (versão distribuída no Google Play)
 
-*Última atualização: 8 de novembro de 2026*
+*Última atualização: 1 de dezembro de 2026*
 
 *[English](TERMS.md) · [Español](TERMS.es.md) · [Deutsch](TERMS.de.md) · [Français](TERMS.fr.md) · [Italiano](TERMS.it.md) · [Nederlands](TERMS.nl.md) · [Polski](TERMS.pl.md) · [Português](TERMS.pt.md) · [Русский](TERMS.ru.md) · [Українська](TERMS.uk.md) · [简体中文](TERMS.zh-CN.md) · [日本語](TERMS.ja.md) · [한국어](TERMS.ko.md) · [ไทย](TERMS.th.md) · [हिन्दी](TERMS.hi.md) · [Català](TERMS.ca.md) · [Galego](TERMS.gl.md) · [Euskara](TERMS.eu.md)*
 
 **1. Identificação do Fornecedor.** A aplicação MorseLightCrypt (a «Aplicação») é disponibilizada no Google Play por Javier Comyn Pérez, com domicílio em calle Olivos, número 36, 28670 Villaviciosa de Odón, Madrid, España (o «Fornecedor»). Qualquer comunicação relativa aos presentes termos pode ser dirigida ao Fornecedor através de jotacomyn@gmail.com ou de https://github.com/javimentallab/MorseLightCrypt/issues.
 
-**2. Objeto e licença.** Os presentes termos regulam a utilização da Aplicação distribuída através do Google Play. A sua aquisição confere ao Utilizador uma licença de utilização, mediante pagamento único, nos seus dispositivos e nos termos que o Google Play permita. O código-fonte da Aplicação é distribuído separadamente ao abrigo da licença PolyForm Noncommercial 1.0.0; os presentes termos aplicam-se apenas à versão distribuída no Google Play.
+**2. Objeto e licença.** Os presentes termos regulam a utilização da Aplicação distribuída através do Google Play. A sua aquisição confere ao Utilizador uma licença de utilização, mediante pagamento único, nos seus dispositivos e nos termos que o Google Play permita. O código-fonte da Aplicação é distribuído separadamente ao abrigo da licença PolyForm Noncommercial 1.0.0. A aquisição da Aplicação não confere direitos sobre o seu código-fonte. Os presentes termos aplicam-se apenas à versão distribuída no Google Play.
 
 **3. Limitações técnicas.** O Utilizador reconhece que as mensagens em código Morse transmitidas por luz ou por som são percetíveis por terceiros e que a sua receção depende de fatores como a distância, a iluminação e o ruído ambiente, pelo que podem perder-se ou ser interpretadas erradamente. As mensagens não cifradas podem ser lidas por qualquer pessoa que as veja ou ouça. Nas mensagens cifradas, a palavra-passe mestra não pode ser recuperada em caso de esquecimento. A Aplicação não deve ser utilizada em situações de emergência. A utilização da lanterna e do altifalante pode causar incómodos ou riscos a terceiros, pelo que o Utilizador deverá utilizá-los com a devida diligência.
 
