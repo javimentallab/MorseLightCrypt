@@ -10,7 +10,7 @@ A aplicación MorseLightCrypt (a «Aplicación») é publicada en Google Play po
 
 ## 2. Ausencia de tratamento de datos persoais na Aplicación
 
-A Aplicación non recolle nin trata ningún dato persoal do Usuario. A Aplicación non dispón de contas de usuario, publicidade, ferramentas de analítica nin sistemas de informes de erros, e non solicita o permiso de acceso a Internet, polo que non pode transmitir datos a terceiros. Os únicos datos persoais que trata o Prestador son os relativos á compra da Aplicación, descritos no apartado 6.
+A Aplicación non recolle nin trata ningún dato persoal do Usuario. A Aplicación non dispón de contas de usuario, publicidade, ferramentas de analítica nin sistemas de informes de erros, e non solicita o permiso de acceso a Internet, polo que non pode transmitir datos a terceiros. Os únicos datos persoais que trata o Prestador son os relativos á compra da Aplicación, descritos no apartado 7.
 
 ## 3. Permisos
 
@@ -20,13 +20,17 @@ A Aplicación non recolle nin trata ningún dato persoal do Usuario. A Aplicaci�
 
 ## 4. Datos almacenados no dispositivo
 
-A Aplicación almacena unicamente os axustes do Usuario: a velocidade de transmisión e o modo de envío e recepción, por luz ou por son. As mensaxes e os contrasinais consérvanse unicamente na memoria do dispositivo e elimínanse ao pechar a Aplicación. A copia de seguranza da Aplicación está desactivada e non se activará.
+A Aplicación almacena unicamente os axustes do Usuario: a velocidade de transmisión e o modo de envío e recepción, por luz ou por son. As mensaxes e os contrasinais consérvanse unicamente na memoria do dispositivo e elimínanse ao pechar a Aplicación. Cando o Usuario exporta unha mensaxe como vídeo, o ficheiro, que contén a mensaxe en código Morse, cifrada ou sen cifrar segundo elixise o Usuario, gárdase na memoria caché da Aplicación e elimínase cando o Usuario xera outro vídeo ou cando a Aplicación se inicia de novo, sen prexuízo de que o sistema Android poida eliminalo antes. Os contrasinais non se inclúen no vídeo nin se almacenan en ningún caso. Se a mensaxe non está cifrada, calquera persoa que teña acceso ao vídeo poderá lela. A copia de seguranza da Aplicación está desactivada e non se activará.
 
 ## 5. Portapapeis
 
 Se o Usuario utiliza a función Copiar, o texto transfírese ao portapapeis de Android, ao que poden acceder outras aplicacións autorizadas polo Usuario.
 
-## 6. Datos de compra
+## 6. Exportación de vídeo
+
+Se o Usuario utiliza a función Exportar vídeo, o ficheiro entrégase ao menú de compartir de Android e á aplicación ou o servizo que o Usuario elixa. A Aplicación non envía o vídeo a ningún outro destinatario. O tratamento posterior do vídeo depende da devandita aplicación ou servizo, conforme ás súas propias condicións.
+
+## 7. Datos de compra
 
 A Aplicación adquírese a través de Google Play, que xestiona o pagamento conforme ás súas propias condicións e á súa política de privacidade. O Prestador non recibe os datos de pagamento do Usuario. Por cada pedido, Google facilita ao Prestador datos limitados, como o número de pedido, a data, o importe e o país do comprador.
 
@@ -37,10 +41,10 @@ Conforme ao exixido polo artigo 13 do Regulamento (UE) 2016/679 do Parlamento Eu
 - **Prazo de conservación:** o prazo exixido pola normativa tributaria; con carácter xeral, catro anos (artigo 66 da Lei xeral tributaria española). Transcorrido ese prazo, os datos suprímense.
 - **Destinatarios:** os datos non se comunican a terceiros, agás cando o exixa a lei.
 
-## 7. Dereitos do Usuario
+## 8. Dereitos do Usuario
 
 O Usuario pode exercer os dereitos de acceso, rectificación, supresión, limitación do tratamento, oposición e portabilidade, conforme aos artigos 15 a 22 do Regulamento xeral de protección de datos, dirixíndose ao Prestador en jotacomyn@gmail.com. O Usuario tamén pode presentar unha reclamación ante a Axencia Española de Protección de Datos (www.aepd.es).
 
-## 8. Contacto
+## 9. Contacto
 
 As consultas sobre esta política poden dirixirse ao Prestador en jotacomyn@gmail.com ou abrindo unha incidencia en https://github.com/javimentallab/MorseLightCrypt/issues.

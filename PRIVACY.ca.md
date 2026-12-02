@@ -10,7 +10,7 @@ L'aplicació MorseLightCrypt (l'«Aplicació») és publicada a Google Play per 
 
 ## 2. Absència de tractament de dades personals a l'Aplicació
 
-L'Aplicació no recull ni tracta cap dada personal de l'Usuari. L'Aplicació no disposa de comptes d'usuari, publicitat, eines d'analítica ni sistemes d'informe d'errors, i no sol·licita el permís d'accés a Internet, de manera que no pot transmetre dades a tercers. Les úniques dades personals que tracta el Prestador són les relatives a la compra de l'Aplicació, descrites a l'apartat 6.
+L'Aplicació no recull ni tracta cap dada personal de l'Usuari. L'Aplicació no disposa de comptes d'usuari, publicitat, eines d'analítica ni sistemes d'informe d'errors, i no sol·licita el permís d'accés a Internet, de manera que no pot transmetre dades a tercers. Les úniques dades personals que tracta el Prestador són les relatives a la compra de l'Aplicació, descrites a l'apartat 7.
 
 ## 3. Permisos
 
@@ -20,13 +20,17 @@ L'Aplicació no recull ni tracta cap dada personal de l'Usuari. L'Aplicació no 
 
 ## 4. Dades emmagatzemades al dispositiu
 
-L'Aplicació emmagatzema únicament la configuració de l'Usuari: la velocitat de transmissió i el mode d'enviament i recepció, per llum o per so. Els missatges i les contrasenyes es conserven únicament a la memòria del dispositiu i s'eliminen en tancar l'Aplicació. La còpia de seguretat de l'Aplicació està desactivada i no s'activarà.
+L'Aplicació emmagatzema únicament la configuració de l'Usuari: la velocitat de transmissió i el mode d'enviament i recepció, per llum o per so. Els missatges i les contrasenyes es conserven únicament a la memòria del dispositiu i s'eliminen en tancar l'Aplicació. Quan l'Usuari exporta un missatge com a vídeo, el fitxer, que conté el missatge en codi Morse, xifrat o sense xifrar segons hagi triat l'Usuari, es desa a la memòria cau de l'Aplicació i s'elimina quan l'Usuari genera un altre vídeo o quan l'Aplicació es torna a iniciar, sens perjudici que el sistema Android el pugui eliminar abans. Les contrasenyes no s'inclouen al vídeo ni s'emmagatzemen en cap cas. Si el missatge no està xifrat, qualsevol persona que tingui accés al vídeo el podrà llegir. La còpia de seguretat de l'Aplicació està desactivada i no s'activarà.
 
 ## 5. Porta-retalls
 
 Si l'Usuari utilitza la funció Copia, el text es transfereix al porta-retalls d'Android, al qual poden accedir altres aplicacions autoritzades per l'Usuari.
 
-## 6. Dades de compra
+## 6. Exportació de vídeo
+
+Si l'Usuari utilitza la funció Exporta un vídeo, el fitxer es lliura al menú de compartir d'Android i a l'aplicació o el servei que triï l'Usuari. L'Aplicació no envia el vídeo a cap altre destinatari. El tractament posterior del vídeo depèn d'aquesta aplicació o servei, d'acord amb les seves pròpies condicions.
+
+## 7. Dades de compra
 
 L'Aplicació s'adquireix a través de Google Play, que gestiona el pagament d'acord amb les seves pròpies condicions i la seva política de privadesa. El Prestador no rep les dades de pagament de l'Usuari. Per a cada comanda, Google facilita al Prestador dades limitades, com ara el número de comanda, la data, l'import i el país del comprador.
 
@@ -37,10 +41,10 @@ D'acord amb el que exigeix l'article 13 del Reglament (UE) 2016/679 del Parlamen
 - **Termini de conservació:** el termini exigit per la normativa tributària; amb caràcter general, quatre anys (article 66 de la Llei general tributària espanyola). Transcorregut aquest termini, les dades se suprimeixen.
 - **Destinataris:** les dades no es comuniquen a tercers, excepte quan ho exigeixi la llei.
 
-## 7. Drets de l'Usuari
+## 8. Drets de l'Usuari
 
 L'Usuari pot exercir els drets d'accés, rectificació, supressió, limitació del tractament, oposició i portabilitat, d'acord amb els articles 15 a 22 del Reglament general de protecció de dades, adreçant-se al Prestador a jotacomyn@gmail.com. L'Usuari també pot presentar una reclamació davant l'Agència Espanyola de Protecció de Dades (www.aepd.es).
 
-## 8. Contacte
+## 9. Contacte
 
 Les consultes sobre aquesta política es poden adreçar al Prestador a jotacomyn@gmail.com o obrint una incidència a https://github.com/javimentallab/MorseLightCrypt/issues.

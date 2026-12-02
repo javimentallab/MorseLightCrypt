@@ -10,7 +10,7 @@ L'application MorseLightCrypt (l'« Application ») est publiée sur Google Play
 
 ## 2. Absence de traitement de données à caractère personnel dans l'Application
 
-L'Application ne collecte ni ne traite aucune donnée à caractère personnel de l'Utilisateur. L'Application ne comporte ni comptes d'utilisateur, ni publicité, ni outils d'analyse, ni systèmes de rapport de plantage, et elle ne demande pas l'autorisation d'accès à Internet ; elle ne peut donc transmettre aucune donnée à des tiers. Les seules données à caractère personnel traitées par le Fournisseur sont celles relatives à l'achat de l'Application, décrites à la section 6.
+L'Application ne collecte ni ne traite aucune donnée à caractère personnel de l'Utilisateur. L'Application ne comporte ni comptes d'utilisateur, ni publicité, ni outils d'analyse, ni systèmes de rapport de plantage, et elle ne demande pas l'autorisation d'accès à Internet ; elle ne peut donc transmettre aucune donnée à des tiers. Les seules données à caractère personnel traitées par le Fournisseur sont celles relatives à l'achat de l'Application, décrites à la section 7.
 
 ## 3. Autorisations
 
@@ -20,13 +20,17 @@ L'Application ne collecte ni ne traite aucune donnée à caractère personnel de
 
 ## 4. Données stockées sur l'appareil
 
-L'Application ne stocke que les réglages de l'Utilisateur : la vitesse de transmission et le choix d'envoyer et de recevoir les messages par la lumière ou par le son. Les messages et les mots de passe sont conservés uniquement dans la mémoire de l'appareil et sont supprimés à la fermeture de l'Application. La sauvegarde de l'Application est désactivée et ne sera pas activée.
+L'Application ne stocke que les réglages de l'Utilisateur : la vitesse de transmission et le choix d'envoyer et de recevoir les messages par la lumière ou par le son. Les messages et les mots de passe sont conservés uniquement dans la mémoire de l'appareil et sont supprimés à la fermeture de l'Application. Lorsque l'Utilisateur exporte un message en vidéo, le fichier, qui contient le message en code Morse, chiffré ou non chiffré selon le choix de l'Utilisateur, est enregistré dans la mémoire cache de l'Application et est supprimé lorsque l'Utilisateur génère une autre vidéo ou lorsque l'Application est de nouveau lancée, sans préjudice de la possibilité pour le système Android de le supprimer plus tôt. Les mots de passe ne sont en aucun cas inclus dans la vidéo ni conservés. Si le message n'est pas chiffré, toute personne ayant accès à la vidéo pourra le lire. La sauvegarde de l'Application est désactivée et ne sera pas activée.
 
 ## 5. Presse-papiers
 
 Si l'Utilisateur utilise la fonction Copier, le texte est transféré dans le presse-papiers d'Android, auquel d'autres applications autorisées par l'Utilisateur peuvent accéder.
 
-## 6. Données d'achat
+## 6. Exportation en vidéo
+
+Si l'Utilisateur utilise la fonction Exporter en vidéo, le fichier est remis au menu de partage d'Android et à l'application ou au service choisi par l'Utilisateur. L'Application n'envoie la vidéo à aucun autre destinataire. Le traitement ultérieur de la vidéo relève de cette application ou de ce service, conformément à ses propres conditions.
+
+## 7. Données d'achat
 
 L'Application est achetée via Google Play, qui gère le paiement conformément à ses propres conditions et à sa propre politique de confidentialité. Le Fournisseur ne reçoit pas les informations de paiement de l'Utilisateur. Pour chaque commande, Google fournit au Fournisseur des données limitées, telles que le numéro de commande, la date, le montant et le pays de l'acheteur.
 
@@ -37,10 +41,10 @@ Conformément à l'article 13 du règlement (UE) 2016/679 du Parlement européen
 - **Durée de conservation :** la durée exigée par la législation fiscale ; en règle générale, quatre ans (article 66 de la loi générale fiscale espagnole). À l'issue de cette durée, les données sont supprimées.
 - **Destinataires :** les données ne sont pas communiquées à des tiers, sauf obligation légale.
 
-## 7. Droits de l'Utilisateur
+## 8. Droits de l'Utilisateur
 
 L'Utilisateur peut exercer les droits d'accès, de rectification, d'effacement, de limitation du traitement, d'opposition et de portabilité, prévus aux articles 15 à 22 du règlement général sur la protection des données, en contactant le Fournisseur à l'adresse jotacomyn@gmail.com. L'Utilisateur peut également introduire une réclamation auprès de l'Agence espagnole de protection des données (www.aepd.es).
 
-## 8. Contact
+## 9. Contact
 
 Toute question relative à la présente politique peut être adressée au Fournisseur à l'adresse jotacomyn@gmail.com ou en ouvrant un ticket sur https://github.com/javimentallab/MorseLightCrypt/issues.

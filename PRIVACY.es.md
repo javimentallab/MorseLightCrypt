@@ -10,7 +10,7 @@ La aplicación MorseLightCrypt (en adelante, «la Aplicación») se publica en G
 
 ## 2. Ausencia de tratamiento de datos personales en la Aplicación
 
-La Aplicación no recoge ni trata datos personales del Usuario. La Aplicación no dispone de cuentas de usuario, publicidad, herramientas de analítica ni sistemas de informe de fallos, y no solicita el permiso de acceso a Internet, por lo que no puede transmitir datos a terceros. Los únicos datos personales que trata el Titular son los relativos a la compra de la Aplicación, que se describen en el apartado 6.
+La Aplicación no recoge ni trata datos personales del Usuario. La Aplicación no dispone de cuentas de usuario, publicidad, herramientas de analítica ni sistemas de informe de fallos, y no solicita el permiso de acceso a Internet, por lo que no puede transmitir datos a terceros. Los únicos datos personales que trata el Titular son los relativos a la compra de la Aplicación, que se describen en el apartado 7.
 
 ## 3. Permisos
 
@@ -20,13 +20,17 @@ La Aplicación no recoge ni trata datos personales del Usuario. La Aplicación n
 
 ## 4. Datos almacenados en el dispositivo
 
-La Aplicación almacena únicamente los ajustes del Usuario: la velocidad de transmisión y el modo de envío y recepción, por luz o por sonido. Los mensajes y las contraseñas se mantienen solo en la memoria del dispositivo y se eliminan al cerrar la Aplicación. La copia de seguridad de la Aplicación está desactivada y no se activará.
+La Aplicación almacena únicamente los ajustes del Usuario: la velocidad de transmisión y el modo de envío y recepción, por luz o por sonido. Los mensajes y las contraseñas se mantienen solo en la memoria del dispositivo y se eliminan al cerrar la Aplicación. Cuando el Usuario exporta un mensaje como vídeo, el archivo, que contiene el mensaje en código Morse, cifrado o sin cifrar según haya elegido el Usuario, se guarda en la memoria caché de la Aplicación y se elimina cuando el Usuario genera otro vídeo o cuando la Aplicación se inicia de nuevo, sin perjuicio de que el sistema Android pueda eliminarlo antes. Las contraseñas no se incluyen en el vídeo ni se almacenan en ningún caso. Si el mensaje no está cifrado, cualquier persona que tenga acceso al vídeo podrá leerlo. La copia de seguridad de la Aplicación está desactivada y no se activará.
 
 ## 5. Portapapeles
 
 Si el Usuario utiliza la función Copiar, el texto se transfiere al portapapeles de Android, al que pueden acceder otras aplicaciones que el Usuario haya autorizado.
 
-## 6. Datos de la compra
+## 6. Exportación de vídeo
+
+Si el Usuario utiliza la función Exportar vídeo, el archivo se entrega al menú de compartir de Android y a la aplicación o el servicio que el Usuario elija. La Aplicación no envía el vídeo a ningún otro destinatario. El tratamiento posterior del vídeo depende de dicha aplicación o servicio, conforme a sus propias condiciones.
+
+## 7. Datos de la compra
 
 La compra de la Aplicación se realiza a través de Google Play, que gestiona el pago conforme a sus propias condiciones y a su política de privacidad. El Titular no recibe los datos de pago del Usuario. De cada pedido, Google facilita al Titular datos limitados, como el número de pedido, la fecha, el importe y el país del comprador.
 
@@ -37,10 +41,10 @@ Por exigencia del artículo 13 del Reglamento (UE) 2016/679 del Parlamento Europ
 - **Plazo de conservación:** el que exija la legislación tributaria; con carácter general, cuatro años (artículo 66 de la Ley General Tributaria). Transcurrido dicho plazo, los datos se suprimen.
 - **Destinatarios:** los datos no se ceden a terceros, salvo obligación legal.
 
-## 7. Derechos del Usuario
+## 8. Derechos del Usuario
 
 El Usuario puede ejercer los derechos de acceso, rectificación, supresión, limitación del tratamiento, oposición y portabilidad, en los términos de los artículos 15 a 22 del Reglamento General de Protección de Datos, dirigiéndose al Titular en jotacomyn@gmail.com. Asimismo, puede presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es).
 
-## 8. Contacto
+## 9. Contacto
 
 Las consultas relativas a esta política podrán dirigirse al Titular en jotacomyn@gmail.com o mediante una incidencia en https://github.com/javimentallab/MorseLightCrypt/issues.
