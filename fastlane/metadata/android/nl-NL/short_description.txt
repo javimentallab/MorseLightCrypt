@@ -1,1 +1,1 @@
-Morse met licht en geluid, desgewenst versleuteld. Zonder netwerk.
+Morse met licht, geluid of video, desgewenst versleuteld. Zonder netwerk.

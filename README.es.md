@@ -13,19 +13,26 @@
 </p>
 
 App de Android que envía texto en **código Morse con la linterna o con pitidos** y lo vuelve a
-leer **con la cámara o el micrófono**, si quieres **cifrado** con una contraseña maestra.
+leer **con la cámara o el micrófono**, si quieres **cifrado** con una contraseña maestra. El mensaje
+también se puede **exportar como vídeo**, con la luz parpadeando, los pitidos o los dos, para
+compartirlo con cualquier app y reproducirlo delante de otro móvil.
 
 Un móvil parpadea o pita; otro mira la luz o escucha y convierte los pulsos otra vez en texto.
 También funciona con cualquier otra luz que parpadee (una lámpara, una pantalla, una linterna a
-lo lejos) y con cualquier tono Morse (una radio, un ordenador, otro móvil, un instrumento).
+lo lejos) y con cualquier tono Morse (una radio, un ordenador, otro móvil, un instrumento). El
+receptor no escribe nada hasta que reconoce un ritmo Morse, así que ruidos, música, voces y luces
+LED no se convierten en letras sueltas.
 
-Sin permiso de red: del móvil solo salen luz y sonido. El micrófono solo está abierto mientras
-recibes por sonido; no se graba ni se guarda nada. La [política de privacidad](PRIVACY.md), en
-inglés, también se puede leer dentro de la app, en todos sus idiomas, con un botón al final de las
-pestañas *Enviar* y *Cifrar*.
+Sin permiso de red: del móvil solo salen luz, sonido y los vídeos que decidas compartir. El
+micrófono solo está abierto mientras recibes por sonido; no se graba ni se guarda nada. La
+[política de privacidad](PRIVACY.es.md) también se puede leer dentro de la app, en todos sus
+idiomas, con un botón al final de las pestañas *Enviar* y *Cifrar*.
 
-En inglés, castellano, portugués, francés, alemán, italiano, neerlandés, polaco, ruso, ucraniano,
-chino, japonés, coreano, tailandés e hindi.
+En inglés, castellano, catalán, gallego, euskera, portugués, francés, alemán, italiano, neerlandés,
+polaco, ruso, ucraniano, chino, japonés, coreano, tailandés e hindi.
+
+Código fuente disponible con la licencia [PolyForm Noncommercial 1.0.0](LICENSE) (ver
+[Licencia](#licencia)).
 
 ## Instalar
 
@@ -43,8 +50,10 @@ con una pausa más larga entre vueltas, para que quien recibe tenga tiempo de co
 
 **Recibir** → elige *Señal de luz* o *Señal sonora*. Por luz, apunta el cuadrado a la luz; por
 sonido, acerca el móvil a los pitidos. Luego pulsa *Empezar a recibir*. El texto aparece según
-llega, cada vuelta de un mensaje en bucle en su propia línea. Pulsa *Parar* al terminar: entonces
-puedes corregir a mano el texto recibido, para borrar letras sueltas o arreglar una mal leída.
+llega, cada vuelta de un mensaje en bucle en su propia línea. Mientras no aparece un ritmo Morse,
+dice *Buscando señal Morse…* y no escribe nada. Pulsa *Parar* al terminar: entonces puedes
+corregir a mano el texto recibido, para borrar letras sueltas o arreglar una mal leída. La
+papelera de arriba a la izquierda del cuadro lo borra.
 
 **Cifrar** → igual que Enviar, pero el mensaje se cifra antes con una contraseña maestra y lo que
 sale por luz o sonido es el texto cifrado: letras y números en grupos de cinco.
@@ -53,6 +62,13 @@ sale por luz o sonido es el texto cifrado: letras y números en grupos de cinco.
 descifra por separado y se muestra en orden; si una línea no se abre, lo dice. No se mezcla ni se
 descarta nada. Si falla una línea y al menos tres tienen la misma longitud, la app también prueba una
 votación por mayoría, letra a letra, entre ellas y, si eso se abre, lo enseña debajo como suposición.
+
+**Exportar vídeo** (en *Enviar* y *Cifrar*) → crea un MP4 del mensaje: una lámpara que parpadea
+sobre fondo negro, los pitidos o los dos, sin cifrar o cifrado con la contraseña maestra, hasta
+cinco veces seguidas y hasta diez minutos. Luego el menú de compartir de Android lo manda a la app
+que elijas. Para leerlo, ponlo a pantalla completa y recíbelo con MorseLightCrypt en otro móvil:
+pestaña *Recibir*, o *Descifrar* si va cifrado. La contraseña nunca va en el vídeo. Solo se guarda
+el último vídeo, en la caché de la app, hasta que se crea otro o la app se vuelve a abrir.
 
 *Cifrar* y *Descifrar* no permiten capturas de pantalla ni muestran miniatura en las apps recientes.
 
@@ -102,6 +118,14 @@ anchos. Un pitido está «encendido» mientras se mantiene a pocos decibelios de
 medio camino entre el silencio y el volumen, porque el eco de una habitación lo mantiene sonando muy
 por encima del silencio después de terminar y se comería los huecos entre puntos.
 
+Antes de que el decodificador vea nada, las duraciones de encendido y apagado tienen que sonar a
+Morse. Cualquier luz o sonido que va y viene da tramos encendidos y apagados, pero el Morse tiene un
+ritmo que el ruido no tiene: dos longitudes de pulso, rayas tres veces más largas que los puntos y
+huecos de una, tres y siete veces la misma unidad, a velocidad constante. No cuenta nada hasta que
+seis pulsos seguidos mantienen ese ritmo; entonces el receptor se engancha. Ya enganchado, un
+destello o un corte mucho más corto que un punto se absorbe, y unos pocos tramos que no encajan lo
+sueltan y descartan las letras desde que empezó el problema.
+
 Las duraciones de encendido y apagado van al decodificador, que vuelve a decodificar toda la grabación
 cada vez:
 
@@ -111,6 +135,10 @@ cada vez:
 - las series de destellos mucho más cortos que el resto son parpadeo; un solo «destello» muchas veces
   más largo que el normal es un cambio en la escena, no Morse;
 - los huecos de 1, 3, 7 y 14 unidades separan elementos, letras, palabras y vueltas.
+
+El vídeo exportado se escribe con los codificadores del propio Android (imagen H.264 y sonido AAC con
+`MediaCodec` y `MediaMuxer`), sin bibliotecas añadidas. Cada fotograma se entrega con su tiempo exacto,
+así que el ritmo del Morse se mantiene por rápido o lento que sea el codificador del móvil.
 
 ## Cifrado
 

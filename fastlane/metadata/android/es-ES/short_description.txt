@@ -1,1 +1,1 @@
-Morse con luz y sonido, cifrado si quieres. Sin red.
+Morse con luz, sonido o vídeo, cifrado si quieres. Sin red.

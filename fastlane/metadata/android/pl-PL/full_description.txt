@@ -4,7 +4,8 @@
 <li><b>Wyślij</b>: wpisz tekst, wybierz prędkość, wybierz światło, dźwięk lub oba i wyślij. Powtarzaj w pętli, żeby odbiorca zdążył się ustawić.</li>
 <li><b>Odbierz</b>: wybierz sygnał świetlny lub dźwiękowy i naciśnij Zacznij. Przybliżaj palcami odległe światła; ze słuchu sam znajduje ton nadawcy. Każde powtórzenie trafia do osobnego wiersza, a odebrany tekst można poprawić ręcznie.</li>
 <li><b>Szyfruj / Odszyfruj</b>: AES-256 z hasłem głównym, w zwięzłym formacie liter i cyfr stworzonym dla Morse’a: „HOLA MUNDO” zajmuje 26 znaków.</li>
+<li><b>Eksportuj wideo</b> (karty Wyślij i Szyfruj): tworzy z wiadomości film MP4 z migającym światłem, sygnałami dźwiękowymi lub obydwoma, zaszyfrowany lub nie, do udostępnienia w wybranej aplikacji. Odtwórz go na pełnym ekranie, a inny telefon odbierze go w MorseLightCrypt.</li>
 </ul>
-<p>Odbiornik śledzi tylko to, co miga, więc jasny ekran obok lampy go nie oślepia, a ze słuchu śledzi tylko ton Morse’a, nie hałas wokół. Sam mierzy prędkość nadawcy, znosi drżenie ręki trzymającej telefon i wstrzymuje się, gdy telefon się porusza.</p>
-<p>Bez uprawnień sieciowych: z telefonu wychodzi tylko światło i dźwięk. Mikrofon jest otwarty tylko podczas odbioru dźwiękiem i nic nie jest nagrywane ani zapisywane.</p>
+<p>Odbiornik śledzi tylko to, co miga, więc jasny ekran obok lampy go nie oślepia, a ze słuchu śledzi tylko ton Morse’a, nie hałas wokół. Sam mierzy prędkość nadawcy, znosi drżenie ręki trzymającej telefon i wstrzymuje się, gdy telefon się porusza. Niczego nie zapisuje, dopóki nie rozpozna rytmu Morse’a, więc szumy, muzyka, głosy i światła LED nie zamieniają się w przypadkowe litery.</p>
+<p>Bez uprawnień sieciowych: z telefonu wychodzą tylko światło, dźwięk i filmy, które sam udostępnisz. Mikrofon jest otwarty tylko podczas odbioru dźwiękiem i nic nie jest nagrywane ani zapisywane.</p>
 <p>Do wysyłania światłem potrzebny jest telefon z latarką; do odbioru aparat lub mikrofon.</p>

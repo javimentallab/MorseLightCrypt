@@ -1,1 +1,1 @@
-Morse code by light and sound, optionally encrypted. No network.
+Morse code by light, sound or video, optionally encrypted. No network.

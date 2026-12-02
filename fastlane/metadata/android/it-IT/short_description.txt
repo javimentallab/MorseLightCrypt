@@ -1,1 +1,1 @@
-Codice Morse con luce e suono, cifrato se vuoi. Senza rete.
+Codice Morse con luce, suono o video, cifrato se vuoi. Senza rete.

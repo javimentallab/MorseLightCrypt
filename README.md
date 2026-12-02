@@ -13,19 +13,26 @@
 </p>
 
 Android app that sends text as **Morse code with the flashlight or as beeps** and reads it back
-**with the camera or the microphone**, optionally **encrypted** with a master password.
+**with the camera or the microphone**, optionally **encrypted** with a master password. A message
+can also be **exported as a video**, with the light blinking, the beeps or both, to share through
+any app and play back in front of another phone.
 
 One phone flashes or beeps, another one watches the light or listens and turns the pulses back
 into text. It also works with any other blinking light (a lamp, a screen, a torch in the
-distance) and any Morse tone (a radio, a computer, another phone, an instrument).
+distance) and any Morse tone (a radio, a computer, another phone, an instrument). The receiver
+writes nothing until it recognises a Morse rhythm, so noise, music, voices and LEDs do not turn
+into stray letters.
 
-No network permission: nothing leaves the phone except light and sound. The microphone is open
-only while receiving by sound; nothing is recorded or stored. The [privacy policy](PRIVACY.md)
-can also be read inside the app, in all its languages, from a button at the bottom of the *Send*
-and *Encrypt* tabs.
+No network permission: nothing leaves the phone except light, sound and the videos you choose to
+share. The microphone is open only while receiving by sound; nothing is recorded or stored. The
+[privacy policy](PRIVACY.md) can also be read inside the app, in all its languages, from a button
+at the bottom of the *Send* and *Encrypt* tabs.
 
-In English, Spanish, Portuguese, French, German, Italian, Dutch, Polish, Russian, Ukrainian,
-Chinese, Japanese, Korean, Thai and Hindi.
+In English, Spanish, Catalan, Galician, Basque, Portuguese, French, German, Italian, Dutch,
+Polish, Russian, Ukrainian, Chinese, Japanese, Korean, Thai and Hindi.
+
+Source code available under the [PolyForm Noncommercial 1.0.0](LICENSE) licence (see
+[License](#license)).
 
 ## Install
 
@@ -43,8 +50,10 @@ between repeats, so the receiver has time to get settled.
 
 **Receive** → choose *Light signal* or *Sound signal*. By light, aim the square at the light; by
 sound, bring the phone near the beeps. Then press *Start receiving*. The text appears as it
-comes in, each repeat of a looped message on its own line. *Stop* when done: the received text
-can then be edited by hand, to delete stray letters or fix a misread one.
+comes in, each repeat of a looped message on its own line. Until a Morse rhythm shows up it says
+*Searching for a Morse signal…* and writes nothing. *Stop* when done: the received text can then
+be edited by hand, to delete stray letters or fix a misread one. The trash icon at the top left
+of the box clears it.
 
 **Encrypt** → the same as Send, but the message is first encrypted with a master password and
 what goes out by light or sound is the ciphertext: letters and digits in groups of five.
@@ -53,6 +62,13 @@ what goes out by light or sound is the ciphertext: letters and digits in groups 
 its own and shown in order; a line that does not open says so. Nothing is merged or dropped. If a
 line fails and at least three lines have the same length, the app also tries a letter-by-letter
 majority vote over them and, if that opens, shows it underneath as a guess.
+
+**Export video** (in *Send* and *Encrypt*) → makes an MP4 of the message: a lamp blinking on a
+black screen, the beeps, or both, plain or encrypted with the master password, up to five times
+in a row and up to ten minutes long. Android's share menu then sends it to the app you pick. To
+read it, play it full screen and receive it with MorseLightCrypt on another phone: *Receive* tab,
+or *Decrypt* if it is encrypted. The password never goes into the video. Only the latest video is
+kept, in the app's cache, until the next one is made or the app starts again.
 
 *Encrypt* and *Decrypt* do not allow screenshots and show no thumbnail in the recent apps.
 
@@ -100,6 +116,13 @@ A beep is "on" while it stays within a few decibels of its own loudness, not hal
 silence and loudness, because a room's echo keeps it ringing well above the silence after it
 stopped and would otherwise swallow the gaps between dots.
 
+Before the decoder sees anything, the on/off durations have to sound like Morse. Any light or
+sound that comes and goes gives on and off stretches, but Morse has a rhythm that noise does not:
+two pulse lengths, dashes three times the dots, and gaps of one, three and seven of the same unit,
+at a steady speed. Nothing counts until six pulses in a row keep that rhythm; then the receiver
+locks on. Once locked, a flash or a dropout far shorter than a dot is absorbed, and a few
+stretches that do not fit release the lock and drop the letters since the trouble began.
+
 On/off durations go to the decoder, which re-decodes the whole recording each time:
 
 - dots and dashes are told apart by clustering, and the unit length comes from `dash − dot = 2
@@ -107,6 +130,10 @@ On/off durations go to the decoder, which re-decodes the whole recording each ti
 - runs of flashes far shorter than the rest are flicker; a single "flash" many times longer
   than the typical one is a change in the scene, not Morse;
 - gaps of 1, 3, 7 and 14 units separate elements, letters, words and repeats.
+
+The exported video is written with Android's own encoders (H.264 picture and AAC sound through
+`MediaCodec` and `MediaMuxer`), with no extra library. Every frame is handed over with its exact
+time, so the Morse timing holds however fast or slow the phone's encoder is.
 
 ## Encryption
 

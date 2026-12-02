@@ -1,1 +1,1 @@
-Alfabet Morse’a światłem i dźwiękiem, opcjonalnie szyfrowany. Bez sieci.
+Alfabet Morse’a światłem, dźwiękiem lub wideo, z opcją szyfrowania. Bez sieci.
