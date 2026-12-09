@@ -1,0 +1,4 @@
+Als video exporteren: maakt een MP4 van je bericht (licht, piepjes of allebei, versleuteld of niet) om te delen. Speel hem schermvullend af en ontvang hem met MorseLightCrypt op een andere telefoon.
+Ontvangen negeert geluiden, muziek, stemmen en ledlampjes: tot er een morseritme is herkend, staat er ‘Zoeken naar morsesignaal…’.
+Tik op de prullenbak linksboven in het vak om de ontvangen tekst te wissen.
+Lukt de video niet, dan probeert de app het opnieuw en meldt het anders duidelijk.

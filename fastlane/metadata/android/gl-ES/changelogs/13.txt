@@ -1,0 +1,4 @@
+Exportar vídeo: crea un MP4 coa túa mensaxe (luz, pitidos ou ambos, cifrado ou non) para compartilo. Ponlo a pantalla completa e recíbeo con MorseLightCrypt noutro móbil.
+Recibir ignora ruídos, música, voces e luces LED: amosa «Buscando sinal Morse…» ata que recoñece un ritmo Morse.
+Para borrar o recibido, toca a papeleira de arriba á esquerda do cadro.
+Se o vídeo falla, a aplicación volve tentalo e, se non pode, avisa con claridade.

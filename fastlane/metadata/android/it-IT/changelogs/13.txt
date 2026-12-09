@@ -1,0 +1,4 @@
+Esporta video: crea un MP4 del tuo messaggio (luce, bip o entrambi, cifrato o no) da condividere. Riproducilo a schermo intero e ricevilo con MorseLightCrypt su un altro telefono.
+Ricevi ignora rumori, musica, voci e luci LED: mostra «Ricerca del segnale Morse…» finché non riconosce un ritmo Morse.
+Per cancellare il testo ricevuto, tocca il cestino in alto a sinistra del riquadro.
+Se la creazione del video non riesce, l'app riprova e poi lo segnala con chiarezza.

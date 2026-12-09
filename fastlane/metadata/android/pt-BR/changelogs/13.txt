@@ -1,0 +1,4 @@
+Exportar vídeo: cria um MP4 com sua mensagem (luz, bipes ou ambos, cifrado ou não) para compartilhar. Reproduza em tela cheia e receba com o MorseLightCrypt em outro celular.
+Receber ignora ruídos, música, vozes e luzes de LED: mostra “Procurando sinal Morse…” até reconhecer um ritmo Morse.
+Para apagar o texto recebido, toque na lixeira no canto superior esquerdo da caixa.
+Se o vídeo falhar, o app tenta de novo e, se não der, avisa com clareza.

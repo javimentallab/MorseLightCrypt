@@ -1,0 +1,4 @@
+Export video: makes an MP4 of your message (light, beeps or both, encrypted or not) to share. Play it full screen and receive it with MorseLightCrypt on another phone.
+Receive ignores noise, music, voices and LEDs: it shows "Searching for a Morse signal…" until it hears or sees a Morse rhythm.
+To clear what you received, tap the trash icon at the top left of the box.
+If the video fails, the app tries again and, if it still can't, says so clearly.
