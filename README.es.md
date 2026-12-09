@@ -32,7 +32,7 @@ idiomas, con un botón al final de las pestañas *Enviar* y *Cifrar*.
 En inglés, castellano, catalán, gallego, euskera, portugués, francés, alemán, italiano, neerlandés,
 polaco, ruso, ucraniano, chino, japonés, coreano, tailandés e hindi.
 
-Código fuente disponible con la licencia [MIT](LICENSE) (ver
+Código fuente disponible con la licencia [PolyForm Noncommercial 1.0.0](LICENSE) (ver
 [Licencia](#licencia)).
 
 ## Instalar
@@ -189,4 +189,4 @@ Consulta [CONTRIBUTING](CONTRIBUTING.md), en inglés. Para avisar en privado de 
 
 ## Licencia
 
-[MIT](LICENSE). Las licencias de terceros están en [NOTICE](NOTICE).
+[PolyForm Noncommercial 1.0.0](LICENSE): se permite cualquier uso no comercial; el uso comercial necesita permiso del autor. Las versiones hasta la 1.1.8 y la versión 1.2.1 se publicaron con licencia MIT. Las licencias de terceros están en [NOTICE](NOTICE).
