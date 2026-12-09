@@ -1,0 +1,4 @@
+Exporta un vídeo: crea un MP4 amb el teu missatge (llum, xiulets o tots dos, xifrat o no) per compartir-lo. Posa'l a pantalla completa i rep-lo amb MorseLightCrypt en un altre mòbil.
+Rebre ignora sorolls, música, veus i llums LED: mostra «Cercant senyal Morse…» fins que reconeix un ritme Morse.
+Per esborrar el que has rebut, toca la paperera de dalt a l'esquerra del quadre.
+Si el vídeo falla, l'aplicació ho torna a provar i, si no pot, avisa amb claredat.

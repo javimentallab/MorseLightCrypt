@@ -1,0 +1,4 @@
+Eksportuj wideo: tworzy z wiadomości film MP4 ze światłem, dźwiękiem lub obydwoma, także zaszyfrowany, do udostępnienia. Odtwórz go na pełnym ekranie i odbierz w MorseLightCrypt na innym telefonie.
+Karta Odbierz pomija szumy, muzykę, głosy i światła LED: dopóki nie rozpozna rytmu Morse’a, pokazuje „Szukanie sygnału Morse’a…”.
+Aby wyczyścić odebrany tekst, dotknij kosza w lewym górnym rogu pola.
+Jeśli wideo się nie utworzy, aplikacja próbuje ponownie, a potem jasno o tym informuje.
