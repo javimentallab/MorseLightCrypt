@@ -32,7 +32,7 @@ at the bottom of the *Send* and *Encrypt* tabs.
 In English, Spanish, Catalan, Galician, Basque, Portuguese, French, German, Italian, Dutch,
 Polish, Russian, Ukrainian, Chinese, Japanese, Korean, Thai and Hindi.
 
-Source code available under the [PolyForm Noncommercial 1.0.0](LICENSE) licence (see
+Source code available under the [MIT](LICENSE) licence (see
 [License](#license)).
 
 ## Install
@@ -184,4 +184,4 @@ See [CONTRIBUTING](CONTRIBUTING.md). To report a security problem privately, see
 
 ## License
 
-[PolyForm Noncommercial 1.0.0](LICENSE): any noncommercial use is allowed; commercial use needs the author's permission. Versions up to 1.1.8 were released under the MIT licence. Third-party licences are in [NOTICE](NOTICE).
+[MIT](LICENSE). Third-party licences are in [NOTICE](NOTICE).
